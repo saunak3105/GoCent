@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Futuristic dark theme - GoCent */
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 6%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Neon cyan-blue primary */
+    --primary: 199 89% 48%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 199 89% 58%;
+
+    /* Deep purple secondary */
+    --secondary: 271 91% 65%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Muted dark tones */
+    --muted: 222 47% 12%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Cyan accent */
+    --accent: 189 94% 43%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 47% 15%;
+    --input: 222 47% 12%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(199, 89%, 48%) 0%, hsl(271, 91%, 65%) 100%);
+    --gradient-glow: linear-gradient(135deg, hsl(199, 89%, 58%) 0%, hsl(189, 94%, 53%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(222, 47%, 4%) 0%, hsl(222, 47%, 8%) 100%);
+    
+    /* Glass effect */
+    --glass-bg: hsla(222, 47%, 12%, 0.7);
+    --glass-border: hsla(199, 89%, 48%, 0.2);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsla(199, 89%, 48%, 0.3);
+    --shadow-glow-lg: 0 0 60px hsla(199, 89%, 48%, 0.4);
+    
+    /* Animation */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Futuristic background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 20%, hsla(199, 89%, 48%, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsla(271, 91%, 65%, 0.06) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, transparent 0px, transparent 1px, hsla(199, 89%, 48%, 0.03) 1px, hsla(199, 89%, 48%, 0.03) 2px);
+    background-size: 100% 100%, 100% 100%, 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 5px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+}
+
