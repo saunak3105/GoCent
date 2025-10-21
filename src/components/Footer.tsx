@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { TrendingUp, Github, Twitter, Linkedin } from "lucide-react";
+import { Github, Twitter, Linkedin } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -7,14 +7,13 @@ const Footer = () => {
       <div className="container mx-auto px-4 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
-          <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-2 group">
-              <div className="p-2 rounded-lg bg-gradient-primary animate-glow-pulse">
-                <TrendingUp className="h-5 w-5 text-primary-foreground" />
-              </div>
-              <span className="text-lg font-bold bg-gradient-primary bg-clip-text text-transparent">
-                GoCent
-              </span>
+          <div className="space-y-6">
+            <Link to="/" className="block -mt-1">
+              <img 
+                src="/logo2.png" 
+                alt="GoCent Logo" 
+                className="h-[80px] w-auto" 
+              />
             </Link>
             <p className="text-sm text-muted-foreground">
               Turn Every Cent into Sense with GoCent.
